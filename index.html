@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<title>DeHerenCatsheuvel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+#dhc { display: block !important; font-family: 'Outfit', sans-serif !important; font-size: 16px !important; }
+#dhc { font-family: 'Outfit', sans-serif !important; font-size: 16px !important; background: #0f0f13 !important; color: #e8e4dc !important; min-height: 100vh !important; width: 100% !important; display: block !important; }
+#dhc .hdr { background: rgba(15,15,19,0.96) !important; border-bottom: 1px solid #2e2e3e !important; padding: 0 2rem !important; height: 72px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; position: sticky !important; top: 0 !important; z-index: 100 !important; }
+#dhc .logo { font-family: 'Cormorant Garamond', serif !important; font-size: 2.2rem !important; font-weight: 700 !important; color: #d4a843 !important; letter-spacing: 0.06em !important; line-height: 1 !important; }
+#dhc .logo em { font-style: normal !important; color: #e8e4dc !important; font-weight: 400 !important; }
+#dhc .hdr-r { display: flex !important; align-items: center !important; gap: 0.8rem !important; }
+#dhc .wm-pill { font-size: 0.7rem !important; padding: 0.25rem 0.75rem !important; border-radius: 20px !important; background: rgba(212,168,67,0.15) !important; color: #d4a843 !important; border: 1px solid rgba(212,168,67,0.3) !important; letter-spacing: 0.05em !important; text-transform: uppercase !important; }
+#dhc button { cursor: pointer !important; font-family: 'Outfit', sans-serif !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 0.3rem !important; border-radius: 7px !important; font-weight: 500 !important; transition: background 0.15s, color 0.15s, border-color 0.15s !important; white-space: nowrap !important; }
+#dhc .btn-ghost { background: transparent !important; border: 1px solid #2e2e3e !important; color: #7a7890 !important; padding: 0.35rem 0.9rem !important; font-size: 0.8rem !important; }
+#dhc .btn-ghost:hover { border-color: #d4a843 !important; color: #d4a843 !important; }
+#dhc .btn-gold { background: #d4a843 !important; color: #0f0f13 !important; padding: 0.5rem 1.1rem !important; font-size: 0.85rem !important; border: none !important; }
+#dhc .btn-gold:hover { background: #f0c96a !important; }
+#dhc .btn-outline { background: transparent !important; border: 1px solid #2e2e3e !important; color: #7a7890 !important; padding: 0.5rem 1.1rem !important; font-size: 0.85rem !important; }
+#dhc .btn-outline:hover { border-color: #d4a843 !important; color: #d4a843 !important; }
+#dhc .btn-red { background: transparent !important; border: 1px solid rgba(224,85,85,0.4) !important; color: #e05555 !important; padding: 0.5rem 1.1rem !important; font-size: 0.85rem !important; }
+#dhc .btn-red:hover { background: #e05555 !important; color: #fff !important; }
+#dhc .btn-xs { padding: 0.22rem 0.55rem !important; font-size: 0.73rem !important; border-radius: 5px !important; }
+#dhc .btn-full { width: 100% !important; }
+#dhc .page { max-width: 1060px !important; margin: 0 auto !important; padding: 2.5rem 1.5rem 5rem !important; }
+#dhc .wm-bar { display: flex !important; align-items: center !important; gap: 1rem !important; flex-wrap: wrap !important; background: linear-gradient(135deg, #1a160a, #211d0e) !important; border: 1px solid rgba(212,168,67,0.25) !important; border-radius: 10px !important; padding: 0.85rem 1.2rem !important; margin-bottom: 2rem !important; }
+#dhc .wm-dot { width: 7px !important; height: 7px !important; border-radius: 50% !important; background: #d4a843 !important; animation: dhcPulse 2s infinite !important; flex-shrink: 0 !important; }
+#dhc .wm-txt { font-size: 0.82rem !important; color: rgba(212,168,67,0.8) !important; flex: 1 !important; }
+#dhc .wm-btns { display: flex !important; gap: 0.5rem !important; flex-wrap: wrap !important; }
+#dhc .grid2 { display: grid !important; grid-template-columns: 1.15fr 1fr !important; gap: 2rem !important; }
+#dhc .sec-hdr { display: flex !important; align-items: center !important; justify-content: space-between !important; margin-bottom: 1.1rem !important; padding-bottom: 0.6rem !important; border-bottom: 1px solid #2e2e3e !important; }
+#dhc .sec-title { font-family: 'Cormorant Garamond', serif !important; font-size: 1.7rem !important; font-weight: 600 !important; color: #e8e4dc !important; line-height: 1.2 !important; }
+#dhc .card { background: #1a1a22 !important; border: 1px solid #2e2e3e !important; border-radius: 10px !important; }
+#dhc .card-body { padding: 1.4rem !important; }
+#dhc .evt { padding: 1.1rem 0 !important; border-bottom: 1px solid #2e2e3e !important; }
+#dhc .evt:last-child { border-bottom: none !important; }
+#dhc .evt-row { display: flex !important; gap: 1rem !important; align-items: flex-start !important; }
+#dhc .evt-cal { flex-shrink: 0 !important; width: 50px !important; text-align: center !important; background: rgba(212,168,67,0.12) !important; border: 1px solid rgba(212,168,67,0.2) !important; border-radius: 8px !important; padding: 0.35rem 0.5rem !important; }
+#dhc .evt-day { font-family: 'Cormorant Garamond', serif !important; font-size: 1.5rem !important; font-weight: 700 !important; color: #d4a843 !important; line-height: 1 !important; }
+#dhc .evt-mon { font-size: 0.6rem !important; text-transform: uppercase !important; letter-spacing: 0.07em !important; color: #7a7890 !important; }
+#dhc .evt-body { flex: 1 !important; min-width: 0 !important; }
+#dhc .evt-title { font-size: 0.97rem !important; font-weight: 500 !important; margin-bottom: 0.3rem !important; color: #e8e4dc !important; }
+#dhc .evt-meta { font-size: 0.77rem !important; color: #7a7890 !important; display: flex !important; gap: 0.7rem !important; flex-wrap: wrap !important; align-items: center !important; }
+#dhc .evt-btns { display: flex !important; gap: 0.3rem !important; flex-shrink: 0 !important; }
+#dhc .evt-note { font-size: 0.76rem !important; color: #7a7890 !important; margin-top: 0.35rem !important; }
+#dhc .tag { display: inline-block !important; padding: 0.1rem 0.5rem !important; border-radius: 20px !important; font-size: 0.68rem !important; font-weight: 500 !important; }
+#dhc .tag-sport { background: rgba(76,175,125,0.15) !important; color: #4caf7d !important; }
+#dhc .tag-eten { background: rgba(224,153,64,0.15) !important; color: #e09940 !important; }
+#dhc .tag-vergadering { background: rgba(100,140,220,0.15) !important; color: #6fa0e0 !important; }
+#dhc .tag-uitje { background: rgba(200,100,160,0.15) !important; color: #d080b0 !important; }
+#dhc .tag-overig { background: rgba(130,120,200,0.15) !important; color: #a090d0 !important; }
+#dhc .tag-diner { background: rgba(224,153,64,0.2) !important; color: #e09940 !important; }
+#dhc .rsvp-box { margin-top: 0.9rem !important; background: #22222e !important; border: 1px solid #2e2e3e !important; border-radius: 8px !important; padding: 0.85rem 1rem !important; }
+#dhc .rsvp-rij { display: flex !important; gap: 1.2rem !important; flex-wrap: wrap !important; margin-bottom: 0.55rem !important; }
+#dhc .rsvp-lbl { font-size: 0.67rem !important; text-transform: uppercase !important; letter-spacing: 0.07em !important; color: #7a7890 !important; margin-bottom: 0.25rem !important; }
+#dhc .rsvp-namen { display: flex !important; flex-wrap: wrap !important; gap: 0.25rem !important; }
+#dhc .pill { font-size: 0.71rem !important; padding: 0.15rem 0.55rem !important; border-radius: 20px !important; }
+#dhc .pill-ja { background: rgba(76,175,125,0.18) !important; color: #4caf7d !important; }
+#dhc .pill-nd { background: rgba(224,153,64,0.18) !important; color: #e09940 !important; }
+#dhc .pill-nee { background: rgba(224,85,85,0.15) !important; color: #e05555 !important; }
+#dhc .pb-wrap { display: flex !important; align-items: center !important; gap: 0.7rem !important; }
+#dhc .pb-track { flex: 1 !important; height: 5px !important; background: #2e2e3e !important; border-radius: 10px !important; overflow: hidden !important; }
+#dhc .pb-fill { height: 100% !important; background: linear-gradient(90deg,#4caf7d,#d4a843) !important; border-radius: 10px !important; transition: width 0.4s !important; }
+#dhc .pb-lbl { font-size: 0.72rem !important; color: #7a7890 !important; white-space: nowrap !important; }
+#dhc .naam-blok { display: flex !important; flex-wrap: wrap !important; gap: 0.4rem !important; margin-top: 0.9rem !important; padding: 0.85rem 1rem !important; background: rgba(212,168,67,0.04) !important; border: 1px solid rgba(212,168,67,0.12) !important; border-radius: 8px !important; }
+#dhc .naam-hint { font-size: 0.77rem !important; color: #7a7890 !important; width: 100% !important; margin-bottom: 0.3rem !important; }
+#dhc .naam-btn { font-size: 0.78rem !important; padding: 0.3rem 0.75rem !important; border-radius: 6px !important; border: 1px solid #2e2e3e !important; background: #22222e !important; color: #e8e4dc !important; cursor: pointer !important; font-family: 'Outfit',sans-serif !important; transition: all 0.15s !important; }
+#dhc .naam-btn:hover { border-color: #d4a843 !important; color: #d4a843 !important; }
+#dhc .naam-btn.s-ja { border-color: #4caf7d !important; background: rgba(76,175,125,0.15) !important; color: #4caf7d !important; }
+#dhc .naam-btn.s-nd { border-color: #e09940 !important; background: rgba(224,153,64,0.12) !important; color: #e09940 !important; }
+#dhc .naam-btn.s-nee { border-color: #e05555 !important; background: rgba(224,85,85,0.1) !important; color: #e05555 !important; opacity: 0.75 !important; }
+#dhc .leden-grid { display: grid !important; grid-template-columns: repeat(5,1fr) !important; gap: 0.55rem !important; }
+#dhc .lid-tile { background: #22222e !important; border: 1px solid #2e2e3e !important; border-radius: 8px !important; padding: 0.65rem 0.3rem !important; text-align: center !important; transition: border-color 0.15s !important; }
+#dhc .lid-tile:hover { border-color: #d4a843 !important; }
+#dhc .lid-av { width: 32px !important; height: 32px !important; border-radius: 50% !important; margin: 0 auto 0.35rem !important; display: flex !important; align-items: center !important; justify-content: center !important; font-family: 'Cormorant Garamond',serif !important; font-size: 0.85rem !important; font-weight: 700 !important; color: #fff !important; }
+#dhc .lid-nm { font-size: 0.73rem !important; font-weight: 500 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; color: #e8e4dc !important; }
+#dhc .lid-ct { font-size: 0.63rem !important; color: #7a7890 !important; }
+#dhc .form-g { margin-bottom: 0.9rem !important; }
+#dhc .form-lbl { display: block !important; font-size: 0.78rem !important; font-weight: 600 !important; color: #7a7890 !important; margin-bottom: 0.3rem !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; }
+#dhc input[type=text], #dhc input[type=password], #dhc input[type=date], #dhc input[type=time], #dhc select, #dhc textarea { width: 100% !important; padding: 0.6rem 0.85rem !important; border: 1px solid #2e2e3e !important; border-radius: 7px !important; font-family: 'Outfit',sans-serif !important; font-size: 0.88rem !important; background: #22222e !important; color: #e8e4dc !important; transition: border-color 0.15s !important; display: block !important; }
+#dhc input:focus, #dhc select:focus, #dhc textarea:focus { border-color: #d4a843 !important; outline: none !important; }
+#dhc textarea { resize: vertical !important; min-height: 65px !important; }
+#dhc .form-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; }
+#dhc .form-check { display: flex !important; align-items: center !important; gap: 0.5rem !important; font-size: 0.87rem !important; color: #7a7890 !important; cursor: pointer !important; }
+#dhc .form-check input[type=checkbox] { width: 16px !important; height: 16px !important; cursor: pointer !important; accent-color: #d4a843 !important; display: inline-block !important; flex-shrink: 0 !important; }
+#dhc .form-acts { display: flex !important; gap: 0.6rem !important; margin-top: 1.1rem !important; flex-wrap: wrap !important; }
+#dhc .set-sec { border: 1px solid #2e2e3e !important; border-radius: 8px !important; margin-bottom: 1.2rem !important; overflow: hidden !important; }
+#dhc .set-sec-hdr { background: #22222e !important; padding: 0.7rem 1rem !important; font-size: 0.78rem !important; font-weight: 600 !important; color: #d4a843 !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; border-bottom: 1px solid #2e2e3e !important; }
+#dhc .set-sec-body { padding: 1rem !important; }
+#dhc .set-row { display: flex !important; align-items: center !important; gap: 0.8rem !important; padding: 0.5rem 0 !important; border-bottom: 1px solid #2e2e3e !important; }
+#dhc .set-row:last-child { border-bottom: none !important; }
+#dhc .set-lbl { flex: 0 0 170px !important; font-size: 0.82rem !important; color: #7a7890 !important; }
+#dhc .set-inp { flex: 1 !important; padding: 0.4rem 0.7rem !important; border: 1px solid #2e2e3e !important; border-radius: 6px !important; font-family: 'Outfit',sans-serif !important; font-size: 0.85rem !important; background: #0f0f13 !important; color: #e8e4dc !important; }
+#dhc .set-inp:focus { border-color: #d4a843 !important; outline: none !important; }
+#dhc .modal-bg { position: fixed !important; inset: 0 !important; background: rgba(0,0,0,0.75) !important; z-index: 9000 !important; display: none !important; align-items: center !important; justify-content: center !important; padding: 1rem !important; }
+#dhc .modal-bg.open { display: flex !important; }
+#dhc .modal { background: #1a1a22 !important; border: 1px solid #2e2e3e !important; border-radius: 14px !important; width: 100% !important; max-width: 520px !important; box-shadow: 0 24px 60px rgba(0,0,0,0.6) !important; animation: dhcPop 0.2s ease !important; max-height: 90vh !important; overflow-y: auto !important; }
+#dhc .modal-wide { max-width: 640px !important; }
+#dhc .modal-hdr { display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 1.1rem 1.4rem !important; border-bottom: 1px solid #2e2e3e !important; position: sticky !important; top: 0 !important; background: #1a1a22 !important; z-index: 1 !important; }
+#dhc .modal-hdr h3 { font-family: 'Cormorant Garamond',serif !important; font-size: 1.25rem !important; color: #d4a843 !important; font-weight: 600 !important; }
+#dhc .modal-x { background: none !important; border: none !important; color: #7a7890 !important; font-size: 1.4rem !important; cursor: pointer !important; line-height: 1 !important; padding: 0.2rem 0.4rem !important; }
+#dhc .modal-x:hover { color: #e8e4dc !important; }
+#dhc .modal-bd { padding: 1.4rem !important; }
+#dhc .npop-bg { position: fixed !important; inset: 0 !important; background: rgba(0,0,0,0.7) !important; z-index: 9100 !important; display: none !important; align-items: center !important; justify-content: center !important; padding: 1rem !important; }
+#dhc .npop-bg.open { display: flex !important; }
+#dhc .npop { background: #1a1a22 !important; border: 1px solid #2e2e3e !important; border-radius: 14px !important; padding: 1.8rem !important; width: 100% !important; max-width: 360px !important; box-shadow: 0 24px 60px rgba(0,0,0,0.6) !important; animation: dhcPop 0.2s ease !important; }
+#dhc .npop h3 { font-family: 'Cormorant Garamond',serif !important; font-size: 1.4rem !important; margin-bottom: 0.3rem !important; color: #d4a843 !important; font-weight: 700 !important; }
+#dhc .npop p { font-size: 0.83rem !important; color: #7a7890 !important; margin-bottom: 1.3rem !important; }
+#dhc .npop-btns { display: flex !important; flex-direction: column !important; gap: 0.55rem !important; }
+#dhc .npop-btn { padding: 0.75rem 1rem !important; border-radius: 8px !important; border: 1px solid !important; font-family: 'Outfit',sans-serif !important; font-size: 0.87rem !important; font-weight: 500 !important; cursor: pointer !important; text-align: left !important; transition: background 0.15s !important; width: 100% !important; line-height: 1.4 !important; }
+#dhc .npop-btn.opt-ja { border-color: rgba(76,175,125,0.4) !important; color: #4caf7d !important; background: rgba(76,175,125,0.08) !important; }
+#dhc .npop-btn.opt-ja:hover, #dhc .npop-btn.opt-ja.actief { background: rgba(76,175,125,0.22) !important; border-color: #4caf7d !important; }
+#dhc .npop-btn.opt-nd { border-color: rgba(224,153,64,0.4) !important; color: #e09940 !important; background: rgba(224,153,64,0.06) !important; }
+#dhc .npop-btn.opt-nd:hover, #dhc .npop-btn.opt-nd.actief { background: rgba(224,153,64,0.2) !important; border-color: #e09940 !important; }
+#dhc .pill-alleen-diner { background: rgba(100,160,220,0.18) !important; color: #6fa0e0 !important; }
+#dhc .naam-btn.s-alleen-diner { border-color: #6fa0e0 !important; background: rgba(100,160,220,0.12) !important; color: #6fa0e0 !important; }
+#dhc .npop-btn.opt-alleen-diner { border-color: rgba(100,160,220,0.4) !important; color: #6fa0e0 !important; background: rgba(100,160,220,0.06) !important; }
+#dhc .npop-btn.opt-alleen-diner:hover, #dhc .npop-btn.opt-alleen-diner.actief { background: rgba(100,160,220,0.2) !important; border-color: #6fa0e0 !important; }
+#dhc .npop-btn.opt-nee { border-color: rgba(224,85,85,0.35) !important; color: #e05555 !important; background: rgba(224,85,85,0.06) !important; }
+#dhc .npop-btn.opt-nee:hover, #dhc .npop-btn.opt-nee.actief { background: rgba(224,85,85,0.2) !important; border-color: #e05555 !important; }
+#dhc .npop-annul { margin-top: 0.4rem !important; background: none !important; border: none !important; color: #7a7890 !important; font-size: 0.8rem !important; cursor: pointer !important; width: 100% !important; text-align: center !important; padding: 0.4rem !important; font-family: 'Outfit',sans-serif !important; }
+#dhc .npop-annul:hover { color: #e8e4dc !important; }
+#dhc .login-wrap { min-height: calc(100vh - 72px) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 2rem !important; }
+#dhc .login-card { background: #1a1a22 !important; border: 1px solid #2e2e3e !important; border-radius: 16px !important; padding: 2.5rem 2rem !important; width: 100% !important; max-width: 400px !important; }
+#dhc .login-card h2 { font-family: 'Cormorant Garamond',serif !important; font-size: 1.7rem !important; margin-bottom: 0.3rem !important; color: #e8e4dc !important; font-weight: 700 !important; }
+#dhc .login-card p { font-size: 0.83rem !important; color: #7a7890 !important; margin-bottom: 1.8rem !important; }
+#dhc .login-err { color: #e05555 !important; font-size: 0.8rem !important; margin-top: 0.8rem !important; text-align: center !important; }
+#dhc .login-hint { font-size: 0.73rem !important; color: #7a7890 !important; margin-top: 0.4rem !important; }
+#dhc .login-hint code { color: #d4a843 !important; font-family: monospace !important; }
+#dhc .back-link { background: none !important; border: none !important; color: #7a7890 !important; font-size: 0.8rem !important; cursor: pointer !important; font-family: 'Outfit',sans-serif !important; padding: 0.4rem !important; margin-top: 0.8rem !important; display: block !important; width: 100% !important; text-align: center !important; }
+#dhc .back-link:hover { color: #e8e4dc !important; }
+#dhc .toast { position: fixed !important; bottom: 1.5rem !important; right: 1.5rem !important; z-index: 9999 !important; background: #1a1a22 !important; border: 1px solid #2e2e3e !important; color: #e8e4dc !important; padding: 0.7rem 1.2rem !important; border-radius: 8px !important; font-size: 0.85rem !important; box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important; display: none !important; max-width: 280px !important; }
+#dhc .toast.show { display: block !important; }
+#dhc .toast.ok { border-color: rgba(76,175,125,0.5) !important; color: #4caf7d !important; }
+#dhc .toast.err { border-color: rgba(224,85,85,0.5) !important; color: #e05555 !important; }
+#dhc .empty { text-align: center !important; padding: 2.5rem 1rem !important; color: #7a7890 !important; font-size: 0.88rem !important; }
+#dhc .empty-ico { font-size: 2rem !important; margin-bottom: 0.5rem !important; }
+#dhc .lid-scroll { max-height: 280px !important; overflow-y: auto !important; margin-bottom: 1.2rem !important; border: 1px solid #2e2e3e !important; border-radius: 8px !important; padding: 0.5rem 0.8rem !important; }
+#dhc .lid-row { display: flex !important; align-items: center !important; gap: 0.6rem !important; padding: 0.45rem 0 !important; border-bottom: 1px solid #2e2e3e !important; }
+#dhc .lid-row:last-child { border-bottom: none !important; }
+#dhc .lid-row-av { width: 26px !important; height: 26px !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 0.68rem !important; font-weight: 700 !important; color: #fff !important; flex-shrink: 0 !important; }
+#dhc .lid-row-nm { flex: 1 !important; font-size: 0.87rem !important; color: #e8e4dc !important; }
+#dhc .add-row { display: flex !important; gap: 0.6rem !important; align-items: center !important; margin-bottom: 1rem !important; }
+#dhc .add-row input { flex: 1 !important; }
+#dhc .inst-note { padding: 0.5rem 0 0 !important; font-size: 0.77rem !important; color: #7a7890 !important; }
+#dhc .dhc-hide { display: none !important; }
+#dhc .dhc-show-flex { display: flex !important; }
+#dhc .dhc-show-block { display: block !important; }
+@keyframes dhcPulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+@keyframes dhcPop { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+@media(max-width:760px){
+  #dhc .grid2 { grid-template-columns: 1fr !important; }
+  #dhc .leden-grid { grid-template-columns: repeat(4,1fr) !important; }
+  #dhc .form-row { grid-template-columns: 1fr !important; }
+  #dhc .wm-bar { flex-direction: column !important; align-items: flex-start !important; }
+  #dhc .set-lbl { flex: 0 0 120px !important; }
+  #dhc .hdr { padding: 0 1rem !important; }
+}
+</style>
+</head>
+<body>
+<div id="dhc">
+<div class="hdr">
+  <div class="logo" id="dhcLogo" onclick="dhcLogoKlik()" style="cursor:pointer">DeHeren <em>Catsheuvel</em></div>
+  <div class="hdr-r">
+    <span class="wm-pill dhc-hide" id="dhcWmPill">Webmaster</span>
+    <button class="btn-ghost" id="dhcLoginBtn" onclick="dhcToonLogin()">&#128272; Webmaster</button>
+    <button class="btn-ghost dhc-hide" id="dhcLogoutBtn" onclick="dhcUitloggen()">Uitloggen</button>
+  </div>
+</div>
+<div class="login-wrap dhc-hide" id="dhcLogin">
+  <div class="login-card">
+    <h2 id="dhcLoginTitel">Webmaster login</h2>
+    <p id="dhcLoginOmschr">Voer het wachtwoord in om alles te beheren</p>
+    <div class="form-g">
+      <label class="form-lbl">Wachtwoord</label>
+      <input type="password" id="dhcPw" placeholder="Wachtwoord" onkeydown="if(event.key==='Enter')dhcProbeerLogin()">
+      <div class="login-hint">Standaard: <code>Mentone1946</code></div>
+    </div>
+    <button class="btn-gold btn-full" style="margin-top:0.5rem" onclick="dhcProbeerLogin()">Inloggen</button>
+    <button class="back-link" onclick="dhcVerbergLogin()">&#8592; Terug naar overzicht</button>
+    <div class="login-err dhc-hide" id="dhcLoginErr">Onjuist wachtwoord</div>
+  </div>
+</div>
+<div class="page" id="dhcApp">
+  <div class="wm-bar dhc-hide" id="dhcWmBar">
+    <div class="wm-dot"></div>
+    <span class="wm-txt" id="dhcWmTxt">Webmaster modus</span>
+    <div class="wm-btns">
+      <button class="btn-gold btn-xs" onclick="dhcOpenEvt()">+ Afspraak</button>
+      <button class="btn-outline btn-xs" onclick="dhcOpenLeden()">&#128101; Leden</button>
+      <button class="btn-outline btn-xs" onclick="dhcOpenInst()">&#9881;&#65039; Instellingen</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="sec-hdr"><div class="sec-title" id="dhcSecAfs">Afspraken</div></div>
+      <div class="card"><div class="card-body" id="dhcEvtLijst"></div></div>
+    </div>
+    <div>
+      <div class="sec-hdr"><div class="sec-title" id="dhcSecLed">Leden</div></div>
+      <div class="card"><div class="card-body"><div class="leden-grid" id="dhcLedenGrid"></div></div></div>
+    </div>
+  </div>
+</div>
+<div class="npop-bg" id="dhcNpop" onclick="if(event.target===this)dhcSluitNpop()">
+  <div class="npop">
+    <h3 id="dhcNpopNaam">&#8212;</h3>
+    <p id="dhcNpopSub"></p>
+    <div class="npop-btns" id="dhcNpopBtns"></div>
+    <button class="npop-annul" onclick="dhcSluitNpop()">Annuleren</button>
+  </div>
+</div>
+<div class="modal-bg" id="dhcMafs" onclick="if(event.target===this)dhcSluitModal('dhcMafs')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 id="dhcMafsTitel">Nieuwe afspraak</h3>
+      <button class="modal-x" onclick="dhcSluitModal('dhcMafs')">&#10005;</button>
+    </div>
+    <div class="modal-bd">
+      <div class="form-g"><label class="form-lbl">Titel *</label><input type="text" id="fT" placeholder="bijv. Vrijdagavond borrel"></div>
+      <div class="form-row">
+        <div class="form-g"><label class="form-lbl">Datum *</label><input type="date" id="fD"></div>
+        <div class="form-g"><label class="form-lbl">Tijd</label><input type="time" id="fTi" value="20:00"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-g"><label class="form-lbl">Locatie</label><input type="text" id="fL" placeholder="bijv. Cafe 't Centrum"></div>
+        <div class="form-g">
+          <label class="form-lbl">Categorie</label>
+          <select id="fC">
+            <option value="overig">Overig</option>
+            <option value="sport">Sport</option>
+            <option value="eten">Eten &amp; drinken</option>
+            <option value="vergadering">Vergadering</option>
+            <option value="uitje">Uitje</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-g"><label class="form-check"><input type="checkbox" id="fDin"> <span id="dhcDinerLbl">Diner aanwezig bij deze afspraak</span></label></div>
+      <div class="form-g"><label class="form-lbl">Notitie</label><textarea id="fN" placeholder="Extra info..."></textarea></div>
+      <div class="form-acts">
+        <button class="btn-gold" onclick="dhcSlaAfsOp()">Opslaan</button>
+        <button class="btn-outline" onclick="dhcSluitModal('dhcMafs')">Annuleren</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="dhcMLeden" onclick="if(event.target===this)dhcSluitModal('dhcMLeden')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Ledenbeheer</h3><button class="modal-x" onclick="dhcSluitModal('dhcMLeden')">&#10005;</button></div>
+    <div class="modal-bd">
+      <div class="lid-scroll" id="dhcLedenBeheer"></div>
+      <div class="add-row">
+        <input type="text" id="dhcNieuwLid" placeholder="Naam nieuw lid" onkeydown="if(event.key==='Enter')dhcVoegLidToe()">
+        <button class="btn-gold" onclick="dhcVoegLidToe()">+ Toevoegen</button>
+      </div>
+      <div class="form-acts">
+        <button class="btn-outline" onclick="dhcSluitModal('dhcMLeden')">Sluiten</button>
+        <button class="btn-red" onclick="dhcWisAlles()">&#128465;&#65039; Alle leden wissen</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="dhcMInst" onclick="if(event.target===this)dhcSluitModal('dhcMInst')">
+  <div class="modal modal-wide">
+    <div class="modal-hdr"><h3>&#9881;&#65039; Instellingen</h3><button class="modal-x" onclick="dhcSluitModal('dhcMInst')">&#10005;</button></div>
+    <div class="modal-bd">
+      <div class="set-sec"><div class="set-sec-hdr">Naam &amp; branding</div><div class="set-sec-body">
+        <div class="set-row"><span class="set-lbl">Clubnaam (goud)</span><input class="set-inp" id="sNaam1"></div>
+        <div class="set-row"><span class="set-lbl">Clubnaam (wit)</span><input class="set-inp" id="sNaam2"></div>
+        <div class="set-row"><span class="set-lbl">Browsertab titel</span><input class="set-inp" id="sTitle"></div>
+      </div></div>
+      <div class="set-sec"><div class="set-sec-hdr">Algemene teksten</div><div class="set-sec-body">
+        <div class="set-row"><span class="set-lbl">Webmaster balk</span><input class="set-inp" id="sWmTxt"></div>
+        <div class="set-row"><span class="set-lbl">Kop Afspraken</span><input class="set-inp" id="sSecAfs"></div>
+        <div class="set-row"><span class="set-lbl">Kop Leden</span><input class="set-inp" id="sSecLed"></div>
+        <div class="set-row"><span class="set-lbl">Login titel</span><input class="set-inp" id="sLoginTitel"></div>
+        <div class="set-row"><span class="set-lbl">Login omschrijving</span><input class="set-inp" id="sLoginOmschr"></div>
+        <div class="set-row"><span class="set-lbl">Geen afspraken tekst</span><input class="set-inp" id="sLeeg"></div>
+        <div class="set-row"><span class="set-lbl">Nog niemand aangemeld</span><input class="set-inp" id="sNiemand"></div>
+      </div></div>
+      <div class="set-sec"><div class="set-sec-hdr">Teksten voor leden</div><div class="set-sec-body">
+        <div class="set-row"><span class="set-lbl">Instructie bij namen</span><input class="set-inp" id="sInstr"></div>
+        <div class="set-row"><span class="set-lbl">Diner aanwezig tekst</span><input class="set-inp" id="sDiner"></div>
+        <div class="set-row"><span class="set-lbl">Knop: borrelen + diner</span><input class="set-inp" id="sBtnBorrelDiner"></div>
+        <div class="set-row"><span class="set-lbl">Knop: alleen borrelen</span><input class="set-inp" id="sBtnAlleenBorrelen"></div>
+        <div class="set-row"><span class="set-lbl">Knop: alleen diner</span><input class="set-inp" id="sBtnAlleenDiner"></div>
+        <div class="set-row"><span class="set-lbl">Knop: nee</span><input class="set-inp" id="sBtnNee"></div>
+      </div></div>
+      <div class="set-sec"><div class="set-sec-hdr">Labels overzicht</div><div class="set-sec-body">
+        <div class="set-row"><span class="set-lbl">Borrelen + diner</span><input class="set-inp" id="sLblBorrelDiner"></div>
+        <div class="set-row"><span class="set-lbl">Alleen borrelen</span><input class="set-inp" id="sLblAlleenBorrelen"></div>
+        <div class="set-row"><span class="set-lbl">Alleen dineren</span><input class="set-inp" id="sLblAlleenDiner"></div>
+        <div class="set-row"><span class="set-lbl">Aanwezig (geen diner)</span><input class="set-inp" id="sLblSimp"></div>
+        <div class="set-row"><span class="set-lbl">Niet aanwezig</span><input class="set-inp" id="sLblNee"></div>
+      </div></div>
+      <div class="set-sec"><div class="set-sec-hdr">Wachtwoord</div><div class="set-sec-body">
+        <div class="set-row"><span class="set-lbl">Nieuw wachtwoord</span><input class="set-inp" type="password" id="sWw1" placeholder="Nieuw wachtwoord"></div>
+        <div class="set-row"><span class="set-lbl">Herhaal</span><input class="set-inp" type="password" id="sWw2" placeholder="Herhaal wachtwoord"></div>
+        <div class="inst-note">Laat leeg om huidig wachtwoord te bewaren.</div>
+      </div></div>
+      <div class="form-acts">
+        <button class="btn-gold" onclick="dhcSlaInstOp()">&#128190; Alles opslaan</button>
+        <button class="btn-outline" onclick="dhcSluitModal('dhcMInst')">Annuleren</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="dhcToast"></div>
+</div>
+
+<script type="text/javascript">
+const _P="catshill-bdc2e",_K="AIzaSyDFQdBMiA2038COCBbwh79oGLT7DzfExT4",_U="https://firestore.googleapis.com/v1/projects/catshill-bdc2e/databases/(default)/documents/dhc/",_C={};
+async function LD(k){if(_C[k]!==undefined)return _C[k];try{const r=await fetch(_U+k+"?key="+_K);if(!r.ok)return null;const d=await r.json();const v=d.fields&&d.fields.value?JSON.parse(d.fields.value.stringValue):null;_C[k]=v;return v;}catch(e){return null;}}
+async function SV(k,v){_C[k]=v;try{await fetch(_U+k+"?key="+_K,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{value:{stringValue:JSON.stringify(v)}}})});}catch(e){console.error(e);}}
+const $=id=>document.getElementById(id);
+const PAL=["#d4a843","#4a8e5e","#8b3a2a","#3d6fbb","#4a8e7e","#7a5e3a","#4a6eaa","#5a8e3a","#a04070","#6050aa","#3a8a5a","#3a80bb","#c07030","#506070","#7040a0","#908020","#3a8898","#c03838","#384898","#306038","#486038","#286878","#882050","#b83820","#282828"];
+function kleur(n,i){if(i>=0&&i<PAL.length)return PAL[i];let h=0;for(const c of n)h=(h*37+c.charCodeAt(0))>>>0;return"#"+("000000"+(h%0xffffff).toString(16)).slice(-6);}
+const DTXT={naam1:"DeHeren",naam2:"Catsheuvel",title:"DeHerenCatsheuvel",wmTxt:"Webmaster modus",secAfs:"Afspraken",secLed:"Leden",loginTitel:"Webmaster login",loginOmschr:"Voer het wachtwoord in",leeg:"Nog geen afspraken.",niemand:"Nog niemand aangemeld",instr:"Klik op jouw naam:",diner:"Diner aanwezig",btnBorrelDiner:"Ik kom borrelen en dineren",btnAlleenBorrelen:"Ik kom alleen borrelen",btnAlleenDiner:"Ik kom alleen dineren",btnNee:"Ik kom niet",lblBorrelDiner:"Borrelen + dineren",lblAlleenBorrelen:"Alleen borrelen",lblAlleenDiner:"Alleen dineren",lblSimp:"Aanwezig",lblNee:"Niet aanwezig",lblNiemand:"Nog niemand aangemeld"};
+let leden=[],afs=[],ww="Mentone1946",T=Object.assign({},DTXT),isWm=false,editId=null;
+async function initData(){
+  const [l,a,w,t]=await Promise.all([LD("dhc_leden"),LD("dhc_afs"),LD("dhc_ww"),LD("dhc_T")]);
+  leden=l||[];afs=a||[];ww=w||"Mentone1946";T=Object.assign({},DTXT,t||{});
+  teksten();render();
+}
+function teksten(){
+  $("dhcLogo").innerHTML=T.naam1+" <em>"+T.naam2+"</em>";
+  document.title=T.title;
+  $("dhcWmTxt").textContent=T.wmTxt;
+  $("dhcSecAfs").textContent=T.secAfs;
+  $("dhcSecLed").textContent=T.secLed;
+  $("dhcLoginTitel").textContent=T.loginTitel;
+  $("dhcLoginOmschr").textContent=T.loginOmschr;
+  $("dhcDinerLbl").textContent=T.diner;
+}
+function dhcToonLogin(){
+  $("dhcLogin").classList.remove("dhc-hide");$("dhcLogin").classList.add("dhc-show-flex");
+  $("dhcApp").classList.add("dhc-hide");
+  $("dhcLoginErr").classList.add("dhc-hide");
+  $("dhcPw").value="";
+  setTimeout(()=>$("dhcPw").focus(),100);
+}
+function dhcVerbergLogin(){
+  $("dhcLogin").classList.add("dhc-hide");$("dhcLogin").classList.remove("dhc-show-flex");
+  $("dhcApp").classList.remove("dhc-hide");
+}
+function dhcProbeerLogin(){
+  if($("dhcPw").value===ww){
+    isWm=true;dhcVerbergLogin();
+    $("dhcLoginBtn").classList.add("dhc-hide");
+    $("dhcLogoutBtn").classList.remove("dhc-hide");
+    $("dhcWmPill").classList.remove("dhc-hide");
+    $("dhcWmBar").classList.remove("dhc-hide");
+    render();toast("Welkom, webmaster!","ok");
+  }else{$("dhcLoginErr").classList.remove("dhc-hide");}
+}
+function dhcUitloggen(){
+  isWm=false;
+  $("dhcLoginBtn").classList.remove("dhc-hide");
+  $("dhcLogoutBtn").classList.add("dhc-hide");
+  $("dhcWmPill").classList.add("dhc-hide");
+  $("dhcWmBar").classList.add("dhc-hide");
+  render();
+}
+function tagCls(c){return{sport:"tag-sport",eten:"tag-eten",vergadering:"tag-vergadering",uitje:"tag-uitje",overig:"tag-overig"}[c]||"tag-overig";}
+function tagLbl(c){return{sport:"Sport",eten:"Eten",vergadering:"Vergadering",uitje:"Uitje",overig:"Overig"}[c]||c;}
+function fmtD(d){const dt=new Date(d+"T00:00:00");return{d:dt.getDate(),m:dt.toLocaleString("nl-NL",{month:"short"})};}
+function esc(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function renderAfs(){
+  const el=$("dhcEvtLijst");
+  const sorted=[...afs].sort((a,b)=>a.datum.localeCompare(b.datum));
+  if(!sorted.length){el.innerHTML='<div class="empty"><div class="empty-ico">&#128197;</div>'+T.leeg+"</div>";return;}
+  el.innerHTML=sorted.map(function(a){
+    const fd=fmtD(a.datum);
+    const r=a.rsvp||{};
+    const bdL=leden.filter(n=>r[n]==="borrel-diner");
+    const bL=leden.filter(n=>r[n]==="borrel");
+    const dL=leden.filter(n=>r[n]==="diner");
+    const neeL=leden.filter(n=>r[n]==="nee");
+    const tot=bdL.length+bL.length+dL.length;
+    const pct=leden.length?Math.round(tot/leden.length*100):0;
+    const wmB=isWm?'<div class="evt-btns"><button class="btn-outline btn-xs" onclick="dhcOpenEvt(\''+esc(a.id)+'\')">&#9998;</button><button class="btn-red btn-xs" onclick="dhcDelAfs(\''+esc(a.id)+'\')">&#128465;</button></div>':"";
+    const rsvpRijen=
+      (bdL.length?'<div><div class="rsvp-lbl">'+T.lblBorrelDiner+" ("+bdL.length+')</div><div class="rsvp-namen">'+bdL.map(n=>'<span class="pill pill-ja">'+n+"</span>").join("")+"</div></div>":"")+
+      (bL.length?'<div><div class="rsvp-lbl">'+T.lblAlleenBorrelen+" ("+bL.length+')</div><div class="rsvp-namen">'+bL.map(n=>'<span class="pill pill-nd">'+n+"</span>").join("")+"</div></div>":"")+
+      (dL.length?'<div><div class="rsvp-lbl">'+T.lblAlleenDiner+" ("+dL.length+')</div><div class="rsvp-namen">'+dL.map(n=>'<span class="pill pill-alleen-diner">'+n+"</span>").join("")+"</div></div>":"")+
+      (neeL.length?'<div><div class="rsvp-lbl">'+T.lblNee+" ("+neeL.length+')</div><div class="rsvp-namen">'+neeL.map(n=>'<span class="pill pill-nee">'+n+"</span>").join("")+"</div></div>":"")+
+      (!bdL.length&&!bL.length&&!dL.length&&!neeL.length?'<div style="font-size:0.77rem;color:#7a7890">'+T.lblNiemand+"</div>":"");
+    const naamKnoppen=leden.map(function(n,i){
+      const st=r[n]||"";
+      const sc=st==="borrel-diner"?"s-ja":st==="borrel"?"s-nd":st==="diner"?"s-alleen-diner":st==="nee"?"s-nee":"";
+      return '<button class="naam-btn '+sc+'" onclick="dhcOpenNpop(\''+esc(a.id)+'\',\''+esc(n)+'\')">'+n+"</button>";
+    }).join("");
+    return '<div class="evt"><div class="evt-row"><div class="evt-cal"><div class="evt-day">'+fd.d+'</div><div class="evt-mon">'+fd.m+'</div></div><div class="evt-body"><div class="evt-title">'+a.titel+'</div><div class="evt-meta">'+(a.tijd?a.tijd+" ":"")+(a.locatie?a.locatie+" ":"")+'<span class="tag '+tagCls(a.categorie)+'">'+tagLbl(a.categorie)+"</span>"+(a.dineren?'<span class="tag tag-diner">'+T.diner+"</span>":"")+"</div>"+(a.notitie?'<div class="evt-note">'+a.notitie+"</div>":"")+"</div>"+wmB+'</div><div class="rsvp-box"><div class="rsvp-rij">'+rsvpRijen+'</div><div class="pb-wrap"><div class="pb-track"><div class="pb-fill" style="width:'+pct+'%"></div></div><div class="pb-lbl">'+tot+" / "+leden.length+'</div></div></div><div class="naam-blok"><div class="naam-hint">'+T.instr+"</div>"+naamKnoppen+"</div></div>";
+  }).join("");
+}
+function renderLeden(){
+  const g=$("dhcLedenGrid");
+  if(!leden.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">Nog geen leden.</div>';return;}
+  g.innerHTML=leden.map(function(n,i){
+    const cnt=afs.filter(a=>a.rsvp&&(a.rsvp[n]==="borrel-diner"||a.rsvp[n]==="borrel"||a.rsvp[n]==="diner")).length;
+    return'<div class="lid-tile"><div class="lid-av" style="background:'+kleur(n,i)+'">'+n.slice(0,2).toUpperCase()+'</div><div class="lid-nm">'+n+'</div><div class="lid-ct">'+cnt+"x</div></div>";
+  }).join("");
+}
+function render(){renderAfs();renderLeden();}
+function dhcOpenNpop(aid,naam){
+  const a=afs.find(x=>x.id===aid);if(!a)return;
+  $("dhcNpopNaam").textContent=naam;
+  $("dhcNpopSub").textContent=a.titel+" - "+new Date(a.datum+"T00:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
+  const r=a.rsvp||{};const st=r[naam]||null;
+  $("dhcNpopBtns").innerHTML=
+    (a.dineren?
+      '<button class="npop-btn opt-ja'+(st==="borrel-diner"?" actief":"")+'" onclick="dhcSetRsvp(\''+esc(aid)+'\',\''+esc(naam)+'\',\'borrel-diner\')">'+T.btnBorrelDiner+(st==="borrel-diner"?" ✓":"")+"</button>"+
+      '<button class="npop-btn opt-nd'+(st==="borrel"?" actief":"")+'" onclick="dhcSetRsvp(\''+esc(aid)+'\',\''+esc(naam)+'\',\'borrel\')">'+T.btnAlleenBorrelen+(st==="borrel"?" ✓":"")+"</button>"+
+      '<button class="npop-btn opt-alleen-diner'+(st==="diner"?" actief":"")+'" onclick="dhcSetRsvp(\''+esc(aid)+'\',\''+esc(naam)+'\',\'diner\')">'+T.btnAlleenDiner+(st==="diner"?" ✓":"")+"</button>"
+    :
+      '<button class="npop-btn opt-ja'+(st==="borrel-diner"?" actief":"")+'" onclick="dhcSetRsvp(\''+esc(aid)+'\',\''+esc(naam)+'\',\'borrel-diner\')">'+T.lblSimp+(st==="borrel-diner"?" ✓":"")+"</button>"
+    )+
+    '<button class="npop-btn opt-nee'+(st==="nee"?" actief":"")+'" onclick="dhcSetRsvp(\''+esc(aid)+'\',\''+esc(naam)+'\',\'nee\')">'+T.btnNee+(st==="nee"?" ✓":"")+"</button>";
+  $("dhcNpop").classList.add("open");
+}
+function dhcSluitNpop(){$("dhcNpop").classList.remove("open");}
+async function dhcSetRsvp(id,naam,status){
+  const a=afs.find(x=>x.id===id);if(!a)return;
+  if(!a.rsvp)a.rsvp={};
+  if(a.rsvp[naam]===status){delete a.rsvp[naam];toast(naam+": verwijderd");}
+  else{a.rsvp[naam]=status;toast(naam+": opgeslagen","ok");}
+  await SV("dhc_afs",afs);dhcSluitNpop();render();
+}
+function dhcOpenEvt(id){
+  editId=id||null;
+  $("dhcMafsTitel").textContent=id?"Afspraak bewerken":"Nieuwe afspraak";
+  if(id){const a=afs.find(x=>x.id===id);$("fT").value=a.titel;$("fD").value=a.datum;$("fTi").value=a.tijd||"20:00";$("fL").value=a.locatie||"";$("fC").value=a.categorie||"overig";$("fDin").checked=!!a.dineren;$("fN").value=a.notitie||"";}
+  else{$("fT").value="";$("fD").value="";$("fTi").value="20:00";$("fL").value="";$("fC").value="overig";$("fDin").checked=false;$("fN").value="";}
+  dhcOpenModal("dhcMafs");
+}
+async function dhcSlaAfsOp(){
+  const t=$("fT").value.trim(),d=$("fD").value;
+  if(!t||!d){toast("Vul titel en datum in.","err");return;}
+  const bestaand=afs.find(a=>a.id===editId);
+  const obj={id:editId||Date.now().toString(),titel:t,datum:d,tijd:$("fTi").value,locatie:$("fL").value.trim(),categorie:$("fC").value,dineren:$("fDin").checked,notitie:$("fN").value.trim(),rsvp:bestaand?bestaand.rsvp||{}:{}};
+  afs=editId?afs.map(a=>a.id===editId?obj:a):[...afs,obj];
+  await SV("dhc_afs",afs);render();dhcSluitModal("dhcMafs");toast(editId?"Bijgewerkt":"Aangemaakt","ok");
+}
+async function dhcDelAfs(id){
+  if(!confirm("Afspraak verwijderen?"))return;
+  afs=afs.filter(a=>a.id!==id);await SV("dhc_afs",afs);render();toast("Verwijderd");
+}
+function dhcOpenLeden(){dhcRenderLedenBeheer();dhcOpenModal("dhcMLeden");}
+function dhcRenderLedenBeheer(){
+  const el=$("dhcLedenBeheer");
+  if(!leden.length){el.innerHTML='<div style="color:#7a7890;font-size:0.85rem;padding:0.5rem">Nog geen leden.</div>';return;}
+  el.innerHTML=leden.map((n,i)=>'<div class="lid-row"><div class="lid-row-av" style="background:'+kleur(n,i)+'">'+n.slice(0,2).toUpperCase()+'</div><span class="lid-row-nm">'+n+'</span><button class="btn-red btn-xs" onclick="dhcDelLid(\''+esc(n)+'\')">Verwijder</button></div>').join("");
+}
+async function dhcVoegLidToe(){
+  const n=$("dhcNieuwLid").value.trim();
+  if(!n)return;
+  if(leden.includes(n)){toast("Naam bestaat al.","err");return;}
+  leden=[...leden,n];await SV("dhc_leden",leden);$("dhcNieuwLid").value="";dhcRenderLedenBeheer();render();toast(n+" toegevoegd","ok");
+}
+async function dhcDelLid(n){
+  if(!confirm(n+" verwijderen?"))return;
+  leden=leden.filter(x=>x!==n);await SV("dhc_leden",leden);dhcRenderLedenBeheer();render();toast(n+" verwijderd");
+}
+async function dhcWisAlles(){
+  if(!confirm("Alle leden verwijderen?"))return;
+  leden=[];await SV("dhc_leden",leden);dhcRenderLedenBeheer();render();toast("Alle leden verwijderd");
+}
+function dhcOpenInst(){
+  $("sNaam1").value=T.naam1;$("sNaam2").value=T.naam2;$("sTitle").value=T.title;
+  $("sWmTxt").value=T.wmTxt;$("sSecAfs").value=T.secAfs;$("sSecLed").value=T.secLed;
+  $("sLoginTitel").value=T.loginTitel;$("sLoginOmschr").value=T.loginOmschr;
+  $("sLeeg").value=T.leeg;$("sNiemand").value=T.niemand;$("sInstr").value=T.instr;
+  $("sDiner").value=T.diner;$("sBtnBorrelDiner").value=T.btnBorrelDiner;$("sBtnAlleenBorrelen").value=T.btnAlleenBorrelen;
+  $("sBtnAlleenDiner").value=T.btnAlleenDiner;$("sBtnNee").value=T.btnNee;
+  $("sLblBorrelDiner").value=T.lblBorrelDiner;$("sLblAlleenBorrelen").value=T.lblAlleenBorrelen;$("sLblAlleenDiner").value=T.lblAlleenDiner;$("sLblSimp").value=T.lblSimp;$("sLblNee").value=T.lblNee;
+  $("sWw1").value="";$("sWw2").value="";
+  dhcOpenModal("dhcMInst");
+}
+async function dhcSlaInstOp(){
+  const g=id=>$(id).value.trim();
+  T.naam1=g("sNaam1")||T.naam1;T.naam2=g("sNaam2")||T.naam2;T.title=g("sTitle")||T.title;
+  T.wmTxt=g("sWmTxt")||T.wmTxt;T.secAfs=g("sSecAfs")||T.secAfs;T.secLed=g("sSecLed")||T.secLed;
+  T.loginTitel=g("sLoginTitel")||T.loginTitel;T.loginOmschr=g("sLoginOmschr")||T.loginOmschr;
+  T.leeg=g("sLeeg")||T.leeg;T.niemand=g("sNiemand")||T.niemand;T.instr=g("sInstr")||T.instr;
+  T.diner=g("sDiner")||T.diner;T.btnBorrelDiner=g("sBtnBorrelDiner")||T.btnBorrelDiner;T.btnAlleenBorrelen=g("sBtnAlleenBorrelen")||T.btnAlleenBorrelen;
+  T.btnAlleenDiner=g("sBtnAlleenDiner")||T.btnAlleenDiner;T.btnNee=g("sBtnNee")||T.btnNee;
+  T.lblBorrelDiner=g("sLblBorrelDiner")||T.lblBorrelDiner;T.lblAlleenBorrelen=g("sLblAlleenBorrelen")||T.lblAlleenBorrelen;T.lblAlleenDiner=g("sLblAlleenDiner")||T.lblAlleenDiner;T.lblSimp=g("sLblSimp")||T.lblSimp;T.lblNee=g("sLblNee")||T.lblNee;
+  await SV("dhc_T",T);
+  const w1=$("sWw1").value,w2=$("sWw2").value;
+  if(w1){if(w1!==w2){toast("Wachtwoorden komen niet overeen.","err");return;}ww=w1;await SV("dhc_ww",ww);}
+  teksten();render();dhcSluitModal("dhcMInst");toast("Opgeslagen","ok");
+}
+function dhcOpenModal(id){$(id).classList.add("open");}
+function dhcSluitModal(id){$(id).classList.remove("open");}
+function toast(m,type){
+  const t=$("dhcToast");t.textContent=m;
+  t.className="toast show"+(type?" "+type:"");
+  clearTimeout(t._tt);t._tt=setTimeout(()=>t.classList.remove("show"),2600);
+}
+let _logoKliks=0,_logoTimer=null;
+function dhcLogoKlik(){
+  _logoKliks++;clearTimeout(_logoTimer);
+  _logoTimer=setTimeout(()=>{_logoKliks=0;},3000);
+  if(_logoKliks>=5){_logoKliks=0;dhcResetWw();}
+}
+async function dhcResetWw(){
+  if(confirm("Wachtwoord resetten naar Mentone1946?")){
+    await SV("dhc_ww","Mentone1946");
+    ww="Mentone1946";
+    alert("Wachtwoord gereset. Inloggen met: Mentone1946");
+  }
+}
+initData();
+</script>
+</body>
+</html>
